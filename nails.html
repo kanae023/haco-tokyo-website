@@ -1469,6 +1469,9 @@ behold-widget {
 .recruit-banner:hover .recruit-banner-btn{background:#fff;color:#0a0a0a}
 @media(max-width:768px){.recruit-banner{aspect-ratio:4/3}.recruit-banner-text{left:1rem;right:1rem;bottom:1.25rem}}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HB3T4GK5S1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HB3T4GK5S1');</script>
 </head>
 <body>
 
@@ -2054,6 +2057,18 @@ langToggle.addEventListener('click', (e) => {
 
 
 
+</script>
+<script>
+// ネイル：ホットペッパーへの予約クリックを book_click として計測
+(function(){
+  var STAFF={'W001160739':'Kurumi','W001165680':'Karen','W001289077':'Kaho'};
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="beauty.hotpepper.jp"]');
+    if(!a||typeof window.gtag!=='function')return;
+    var m=a.href.match(/staff\/(W\d+)/);
+    window.gtag('event','book_click',{salon:'nails',stylist:m?(STAFF[m[1]]||m[1]):'salon',link_url:a.href,transport_type:'beacon'});
+  },true);
+})();
 </script>
 </body>
 </html>
